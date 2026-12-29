@@ -35,15 +35,6 @@ Game developers and level designers working with tile maps for location and ques
 - A tile set (synthetic or openly licensed, with provenance noted)
 - A web game client that can load the exported map format
 
-## Patterns
-
-| # | Example | Status | What it demonstrates |
-|---|---------|--------|----------------------|
-| 01 | `01-first-map` | Implemented scaffold | Orthogonal map dimensions, tile-layer structure, quest marker objects, stable checkpoint IDs, and fallback metadata; no art tileset yet |
-| 02 | `02-tilesets` | Planned | Building and managing tilesets, including terrain transitions |
-| 03 | `03-object-layers-quests` | Planned | Object layers as quest content: checkpoints, triggers, and objectives |
-| 04 | `04-export-web` | Planned | Exporting maps for web delivery and loading them in a browser game |
-
 ## Quickstart
 
 Requires Node.js 20 or newer to run the structural regression tests:
@@ -54,6 +45,15 @@ npm test
 ```
 
 Open `examples/01-first-map/first-map.tmj` in Tiled 1.10 or newer. The ground layer intentionally contains only empty GIDs; this starter focuses on quest-object metadata, not art, collision, or a playable scene. See the pattern README for scope and limitations.
+
+## Examples / Patterns
+
+| # | Example | Status | What it demonstrates |
+|---|---------|--------|----------------------|
+| 01 | `01-first-map` | Implemented scaffold | Orthogonal map dimensions, tile-layer structure, quest marker objects, stable checkpoint IDs, and fallback metadata; no art tileset yet |
+| 02 | `02-tilesets` | Planned | Building and managing tilesets, including terrain transitions |
+| 03 | `03-object-layers-quests` | Planned | Object layers as quest content: checkpoints, triggers, and objectives |
+| 04 | `04-export-web` | Planned | Exporting maps for web delivery and loading them in a browser game |
 
 ## Repository layout
 
@@ -74,9 +74,6 @@ tiled-cookbook/
 - First pattern pass: first map (01), then tilesets (02)
 - Second pass: quest object layers (03) and web export (04)
 
-## Contributing
-
-A contributing guide lands with the first pattern pass. Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
 ## Validation
 
 The `examples.yml` workflow runs Node.js 20 tests in `examples/01-first-map`. The structural regression test validates the map contract, not the visual appearance in Tiled or import behavior in a game engine. The starter's ground layer intentionally contains only empty GIDs; it focuses on quest-object metadata, not art, collision, or a playable scene. Open the file in Tiled 1.10 or newer for editor inspection, then validate import in the intended runtime separately.
@@ -106,6 +103,10 @@ Treat imported map files, custom properties, external tileset paths, and asset U
 ## Maintenance
 
 Maintained independently by ZQM Labs. The first map is documented for Tiled 1.10 or newer; Node.js 20 runs the structural contract test. Recheck the editor/export version and runtime import behavior before adding tileset or web-export examples. Static validation does not replace editor/runtime review.
+
+## Contributing
+
+A contributing guide lands with the first pattern pass. Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
 
 ## License
 
