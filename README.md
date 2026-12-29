@@ -1,4 +1,4 @@
-# Tiled Cookbook
+# Tiled Cookbook — author structured tile maps for location-game content
 
 <!-- ZQM-START -->
 <!-- markdownlint-disable MD033 -->
@@ -11,9 +11,11 @@
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
+## Purpose and scope
+
 A **Tiled cookbook** for tile maps in location games: maps, tilesets, object layers for quests, and web export. Patterns are written for map-based games built on real places, where the map is the game board. It is intended for game developers and level designers working with tile maps. Validate each pattern against your own game, Tiled version, and operating environment before adopting it.
 
-## Repository role and status
+## Status
 
 **Status:** Active, public — first structural map pattern implemented. Pattern status is marked individually below; static validation does not replace opening the map in Tiled or importing it into a game engine.
 
@@ -42,7 +44,7 @@ Game developers and level designers working with tile maps for location and ques
 | 03 | `03-object-layers-quests` | Planned | Object layers as quest content: checkpoints, triggers, and objectives |
 | 04 | `04-export-web` | Planned | Exporting maps for web delivery and loading them in a browser game |
 
-## Quick start
+## Quickstart
 
 Requires Node.js 20 or newer to run the structural regression tests:
 
@@ -75,3 +77,36 @@ tiled-cookbook/
 ## Contributing
 
 A contributing guide lands with the first pattern pass. Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
+## Validation
+
+The `examples.yml` workflow runs Node.js 20 tests in `examples/01-first-map`. The structural regression test validates the map contract, not the visual appearance in Tiled or import behavior in a game engine. The starter's ground layer intentionally contains only empty GIDs; it focuses on quest-object metadata, not art, collision, or a playable scene. Open the file in Tiled 1.10 or newer for editor inspection, then validate import in the intended runtime separately.
+
+## Coordinate reference systems and spatial semantics
+
+Tiled map coordinates are local tile/world coordinates, not automatically geographic coordinates. The current first-map pattern defines a map structure and quest-object metadata; it does not establish a real-world CRS, geodetic axis order, or metre-based distance. If a game later maps tile positions to real places, document the transform between tile coordinates and geographic coordinates, CRS/SRID, axis order, units, scale, and any projection distortion. Do not treat tile indices as latitude/longitude or infer real-world distances from tile dimensions without an explicit calibration.
+
+## Data provenance and licensing
+
+The first-map starter uses a structural map fixture and deliberately empty ground GIDs; it is not a real venue map or a redistributable tileset. The prerequisite requires synthetic or openly licensed tilesets with provenance recorded. For real map assets, retain source/provider, license, attribution, acquisition date, coordinate transform, and any location/privacy restrictions. Repository code and fixture are MIT-licensed; Tiled, tilesets, and external map data retain their own terms.
+
+## Performance and operational limits
+
+The current Node.js test validates structural metadata only. It does not measure map load time, tileset memory, rendering performance, collision complexity, mobile performance, or export size. The remaining tileset, quest-object, and web-export patterns are planned. Benchmark with representative map sizes and target devices before choosing chunking, atlas, or asset-delivery strategies.
+
+## Security
+
+Treat imported map files, custom properties, external tileset paths, and asset URLs as untrusted. Validate references and constrain asset paths to approved project roots before loading maps in a browser or build pipeline. Do not embed secrets or private venue coordinates in public map properties. Review location-bearing content and external asset licenses before publication. Structural tests do not establish runtime path safety or privacy controls.
+
+## Relationships
+
+- **Game runtime:** [quest-player](https://github.com/ZQM-Labs/quest-player) is the ZQM Labs browser player; no Tiled map importer or runtime dependency is established by this cookbook.
+- **Game authoring:** [quest-authoring](https://github.com/ZQM-Labs/quest-authoring) defines quest-pack content and validation, a separate JSON contract from Tiled map files.
+- **Rendering alternatives:** [Phaser cookbook](https://github.com/ZQM-Labs/phaser-cookbook) and [Godot cookbook](https://github.com/ZQM-Labs/godot-cookbook) document game-engine patterns; integration remains project-specific.
+
+## Maintenance
+
+Maintained independently by ZQM Labs. The first map is documented for Tiled 1.10 or newer; Node.js 20 runs the structural contract test. Recheck the editor/export version and runtime import behavior before adding tileset or web-export examples. Static validation does not replace editor/runtime review.
+
+## License
+
+MIT — see [LICENSE](LICENSE). Tiled, tilesets, and external map data retain their own terms.
