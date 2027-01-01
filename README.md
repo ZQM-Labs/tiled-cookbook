@@ -46,6 +46,10 @@ npm test
 
 Open `examples/01-first-map/first-map.tmj` in Tiled 1.10 or newer. The ground layer intentionally contains only empty GIDs; this starter focuses on quest-object metadata, not art, collision, or a playable scene. See the pattern README for scope and limitations.
 
+## Guides
+
+- [Tilesets, object layers, and web export](docs/tilesets-object-layers-and-export.md) — GID discipline, object-layer gameplay data, coordinate conventions, export, and validation.
+
 ## Examples / Patterns
 
 | # | Example | Status | What it demonstrates |
